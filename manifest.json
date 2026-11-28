@@ -1,6 +1,20 @@
 {
-  "updated_at": "2026-11-28 07:06",
+  "updated_at": "2026-11-29 06:25",
   "items": [
+    {
+      "date": "2026-11-29",
+      "weekday": "星期日",
+      "updated_at": "06:25",
+      "headline": "大致天晴乾燥 日間涼約2度留意火災風險",
+      "temp_max": 24,
+      "temp_min": 17,
+      "rain_prob": 0,
+      "icon": "sunny",
+      "warning": null,
+      "json_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/11/2026-11-29.json",
+      "audio_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/11/2026-11-29.mp3",
+      "audio_bytes": 542016
+    },
     {
       "date": "2026-11-28",
       "weekday": "星期六",
