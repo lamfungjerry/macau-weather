@@ -9,12 +9,12 @@
     <itunes:category text="News"/>
     <itunes:explicit>false</itunes:explicit>
     <item>
-      <title>2026-11-28（星期六）澳門天氣簡報：天晴乾燥早晚微涼 午後25度留意火災風險</title>
+      <title>2026-11-29（星期日）澳門天氣簡報：大致天晴乾燥 日間涼約2度留意火災風險</title>
       <link>https://lamfungjerry.github.io/macau-weather/</link>
-      <description>天晴乾燥早晚微涼 午後25度留意火災風險（氣溫 17–25°C，降雨機率 0%）</description>
-      <pubDate>Sat, 28 Nov 2026 07:06:00 +0800</pubDate>
-      <guid isPermaLink="false">macau-weather-2026-11-28</guid>
-      <enclosure url="https://lamfungjerry.github.io/macau-weather/archive/2026/11/2026-11-28.mp3" length="520128" type="audio/mpeg"/>
+      <description>大致天晴乾燥 日間涼約2度留意火災風險（氣溫 17–24°C，降雨機率 0%）</description>
+      <pubDate>Sun, 29 Nov 2026 06:25:00 +0800</pubDate>
+      <guid isPermaLink="false">macau-weather-2026-11-29</guid>
+      <enclosure url="https://lamfungjerry.github.io/macau-weather/archive/2026/11/2026-11-29.mp3" length="542016" type="audio/mpeg"/>
       <itunes:duration>00:01:30</itunes:duration>
     </item>
   </channel>
