@@ -1,6 +1,20 @@
 {
-  "updated_at": "2026-11-29 06:25",
+  "updated_at": "2026-11-30 06:55",
   "items": [
+    {
+      "date": "2026-11-30",
+      "weekday": "星期一",
+      "updated_at": "06:55",
+      "headline": "朝早回暖約2度 多雲間晴無雨溫和微濕",
+      "temp_max": 24,
+      "temp_min": 19,
+      "rain_prob": 0,
+      "icon": "partly_cloudy",
+      "warning": null,
+      "json_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/11/2026-11-30.json",
+      "audio_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/11/2026-11-30.mp3",
+      "audio_bytes": 549504
+    },
     {
       "date": "2026-11-29",
       "weekday": "星期日",
