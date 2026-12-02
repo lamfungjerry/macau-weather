@@ -1,6 +1,20 @@
 {
-  "updated_at": "2026-12-02 06:12",
+  "updated_at": "2026-12-03 06:12",
   "items": [
+    {
+      "date": "2026-12-03",
+      "weekday": "星期四",
+      "updated_at": "06:12",
+      "headline": "天晴陽光充沛 朝早22度午後升至29度無雨",
+      "temp_max": 29,
+      "temp_min": 21,
+      "rain_prob": 0,
+      "icon": "sunny",
+      "warning": null,
+      "json_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-03.json",
+      "audio_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-03.mp3",
+      "audio_bytes": 568512
+    },
     {
       "date": "2026-12-02",
       "weekday": "星期三",
