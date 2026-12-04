@@ -1,6 +1,20 @@
 {
-  "updated_at": "2026-12-04 06:12",
+  "updated_at": "2026-12-05 06:35",
   "items": [
+    {
+      "date": "2026-12-05",
+      "weekday": "星期六",
+      "updated_at": "06:35",
+      "headline": "多雲潮濕晚間有薄霧 午後回暖至27度有幾陣雨",
+      "temp_max": 27,
+      "temp_min": 22,
+      "rain_prob": 30,
+      "icon": "cloudy",
+      "warning": null,
+      "json_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-05.json",
+      "audio_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-05.mp3",
+      "audio_bytes": 543168
+    },
     {
       "date": "2026-12-04",
       "weekday": "星期五",
