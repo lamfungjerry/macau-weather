@@ -9,12 +9,12 @@
     <itunes:category text="News"/>
     <itunes:explicit>false</itunes:explicit>
     <item>
-      <title>2026-12-06（星期日）澳門天氣簡報：回暖潮濕早晚有薄霧 午後升至28度微雨</title>
+      <title>2026-12-07（星期一）澳門天氣簡報：今日濕暖早晚有薄霧 中午起有雨至深夜</title>
       <link>https://lamfungjerry.github.io/macau-weather/</link>
-      <description>回暖潮濕早晚有薄霧 午後升至28度微雨（氣溫 23–28°C，降雨機率 20%）</description>
-      <pubDate>Sun, 06 Dec 2026 06:35:00 +0800</pubDate>
-      <guid isPermaLink="false">macau-weather-2026-12-06</guid>
-      <enclosure url="https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-06.mp3" length="542592" type="audio/mpeg"/>
+      <description>今日濕暖早晚有薄霧 中午起有雨至深夜（氣溫 23–27°C，降雨機率 70%）</description>
+      <pubDate>Mon, 07 Dec 2026 06:12:00 +0800</pubDate>
+      <guid isPermaLink="false">macau-weather-2026-12-07</guid>
+      <enclosure url="https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-07.mp3" length="542016" type="audio/mpeg"/>
       <itunes:duration>00:01:30</itunes:duration>
     </item>
   </channel>
