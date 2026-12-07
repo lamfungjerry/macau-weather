@@ -54,6 +54,9 @@
     body.theme-storm {
       background: linear-gradient(160deg, #141b29 0%, #26324a 55%, #3a4863 100%);
     }
+    body.theme-warning {
+      background: linear-gradient(160deg, #7f1d1d 0%, #b91c1c 52%, #d97706 100%);
+    }
 
     .app-container {
       max-width: 460px;
@@ -559,6 +562,102 @@
       color: #94a3b8;
       line-height: 1.5;
     }
+
+    .history-scroll {
+      max-height: 68vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 2px;
+    }
+
+    .history-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .history-card-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .history-row {
+      width: 100%;
+      appearance: none;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #f8fafc;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: inherit;
+    }
+
+    .history-row:active {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .history-row.active {
+      border-color: rgba(56, 189, 248, 0.7);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .history-row-main {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .history-row-date {
+      font-size: 13px;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .history-row-headline {
+      font-size: 12px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 2px;
+    }
+
+    .history-row-temp {
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #bae6fd;
+    }
+
+    .archive-back-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body class="theme-partly_cloudy">
@@ -569,24 +668,30 @@
   </div>
 
   <!-- 隱藏原生 Audio 元件 -->
-  <audio id="weather-audio" preload="metadata"></audio>
+  <audio id="weather-audio" preload="metadata" playsinline></audio>
 
-  <!-- 預留：歷史走勢與日期切換面板 -->
+  <!-- 歷史走勢與日期切換面板 -->
   <div class="modal-backdrop" id="history-modal" onclick="if(event.target===this) closeHistoryModal()">
     <div class="modal-sheet">
       <div class="modal-header">
-        <h2>📅 歷史天氣與走勢（預留擴展）</h2>
+        <h2>📅 歷史天氣與走勢</h2>
         <button class="close-btn" onclick="closeHistoryModal()" aria-label="關閉">✕</button>
       </div>
-      <div class="reserved-slot" id="reserved-chart-slot">
-        <span class="reserved-tag">預留區塊 1 · 趨勢圖表</span>
-        <h3>📈 過去氣溫高低走勢圖</h3>
-        <p>已預留接入 <code>manifest.json</code> 與 Chart.js，後續可直接在此顯示多日最高／最低溫起伏曲線與降雨對比。</p>
-      </div>
-      <div class="reserved-slot" id="reserved-date-slot">
-        <span class="reserved-tag">預留區塊 2 · 日期重溫</span>
-        <h3>🗓️ 點選昨日／前日天氣</h3>
-        <p>頁面底層已採用單一模板渲染（<code>renderWeatherView</code>），日後點選任何歷史日期即可直接套用主畫面查看當日建議與重聽語音。</p>
+      <div class="history-scroll">
+        <div class="history-card" id="history-chart-card">
+          <div class="history-card-title">
+            <span>📈 近期氣溫走勢</span>
+            <span style="font-size:11px;font-weight:500;color:#94a3b8;">最高 / 最低 (°C)</span>
+          </div>
+          <div id="history-chart-slot" style="font-size:13px;color:#94a3b8;">載入中...</div>
+        </div>
+        <div class="history-card" id="history-date-card">
+          <div class="history-card-title">
+            <span>🗓️ 點選日期重溫</span>
+            <button class="archive-back-btn" onclick="loadLatestAndClose()">返回今日最新</button>
+          </div>
+          <div class="history-list" id="history-date-slot" style="font-size:13px;color:#94a3b8;">載入中...</div>
+        </div>
       </div>
     </div>
   </div>
@@ -594,12 +699,26 @@
   <script>
     const audioEl = document.getElementById('weather-audio');
     const speeds = [1.0, 1.25, 1.5];
+    const THEME_META_COLORS = {
+      sunny: '#1b6ca8',
+      partly_cloudy: '#295c8a',
+      cloudy: '#3a4c63',
+      rain: '#1b2f47',
+      storm: '#141b29',
+      warning: '#7f1d1d'
+    };
     let currentSpeedIdx = 0;
+    let cachedManifest = null;
+    let currentViewDate = '';
 
     // 防跳出外部網站的安全返回機制
     window.safeBack = function() {
       if (document.referrer && document.referrer.startsWith(window.location.origin)) { history.back(); }
     };
+
+    function formatSpeedLabel(rate) {
+      return `${rate.toFixed(rate === 1 || rate === 1.5 ? 1 : 2)}x`;
+    }
 
     // 啟動載入 latest.json（加上時間戳記穿透快取）
     async function initApp() {
@@ -610,9 +729,8 @@
           throw new Error(`HTTP ${res.status} 無法讀取 latest.json`);
         }
         const data = await res.json();
-        renderWeatherView(data);
+        renderWeatherView(data, { isArchive: false });
       } catch (err) {
-        alert(`讀取天氣資料失敗：${err.message}`);
         appEl.innerHTML = `
           <div class="glass-card status-box">
             <div style="font-size:32px;margin-bottom:8px;">⚠️</div>
@@ -624,19 +742,29 @@
       }
     }
 
+    async function loadLatestAndClose() {
+      closeHistoryModal();
+      await initApp();
+    }
+
     /**
-     * 核心渲染函式：同時兼容 latest.json 與日後歷史存檔 archive/YYYY/MM/YYYY-MM-DD.json
+     * 核心渲染函式：同時兼容 latest.json 與歷史存檔 archive/YYYY/MM/YYYY-MM-DD.json
      */
-    function renderWeatherView(data) {
+    function renderWeatherView(data, options = {}) {
       const appEl = document.getElementById('app');
       const chart = data.chart || {};
       const content = data.content || {};
+      currentViewDate = data.date || '';
 
-      // 1. 套用動態天氣背景主題
-      const iconKey = ['sunny', 'partly_cloudy', 'cloudy', 'rain', 'storm'].includes(chart.icon)
+      // 1. 套用動態天氣背景主題與 iOS 狀態列色
+      const iconKey = ['sunny', 'partly_cloudy', 'cloudy', 'rain', 'storm', 'warning'].includes(chart.icon)
         ? chart.icon
         : 'partly_cloudy';
       document.body.className = `theme-${iconKey}`;
+      const themeMeta = document.getElementById('theme-meta');
+      if (themeMeta) {
+        themeMeta.setAttribute('content', THEME_META_COLORS[iconKey] || '#2c5e8a');
+      }
 
       // 2. 格式化日期顯示 (YYYY-MM-DD -> M月D日)
       const dateLabel = formatChineseDate(data.date);
@@ -669,6 +797,7 @@
             <h1 onclick="safeBack()">📍 澳門 · ${escapeHtml(dateLabel)} ${escapeHtml(weekdayLabel)}</h1>
             <div class="location-sub">
               <span>${escapeHtml(updatedText)}</span>
+              ${options.isArchive ? '<button class="archive-back-btn" onclick="initApp()">↩ 返回今日</button>' : ''}
             </div>
           </div>
           <button class="history-btn" onclick="openHistoryModal()">📅 歷史 / 走勢</button>
@@ -684,7 +813,7 @@
         <section class="glass-card hero-card">
           <div class="hero-top">
             <div class="temp-display">
-              ${chart.temp_min ?? '--'}<span class="temp-unit">°</span> ~ ${chart.temp_max ?? '--'}<span class="temp-unit">°C</span>
+              ${escapeHtml(chart.temp_min ?? '--')}<span class="temp-unit">°</span> ~ ${escapeHtml(chart.temp_max ?? '--')}<span class="temp-unit">°C</span>
             </div>
             <div class="hero-icon-wrap">
               ${getWeatherSvg(iconKey)}
@@ -711,7 +840,7 @@
             </div>
             <input type="range" class="progress-bar" id="audio-progress" value="0" min="0" max="100" step="0.1" />
           </div>
-          <button class="speed-btn" id="speed-btn" onclick="cycleSpeed()">1.0x</button>
+          <button class="speed-btn" id="speed-btn" onclick="cycleSpeed()">${formatSpeedLabel(speeds[currentSpeedIdx])}</button>
         </section>
 
         <!-- 今日行動建議與昨日對比 -->
@@ -733,11 +862,11 @@
         <section class="metrics-grid">
           <div class="metric-box">
             <div class="metric-label">💧 相對濕度</div>
-            <div class="metric-value">${chart.humidity_min ?? '--'}% - ${chart.humidity_max ?? '--'}%</div>
+            <div class="metric-value">${escapeHtml(chart.humidity_min ?? '--')}% - ${escapeHtml(chart.humidity_max ?? '--')}%</div>
           </div>
           <div class="metric-box">
             <div class="metric-label">☔ 降雨機率</div>
-            <div class="metric-value">${chart.rain_prob ?? '--'}%</div>
+            <div class="metric-value">${escapeHtml(chart.rain_prob ?? '--')}%</div>
           </div>
           <div class="metric-box">
             <div class="metric-label">☀️ 紫外線指數</div>
@@ -761,11 +890,19 @@
         </div>
       `;
 
-      // 7. 綁定音訊來源（同時支援 latest.json 的 audio_url 與歸檔的 audio.path）
-      const rawAudioUrl = data.audio_url || (data.audio && data.audio.path ? `./${data.audio.path}` : '');
+      // 7. 綁定音訊來源（支援 latest.json 的 audio_url、audio.path 及 archive/YYYY/MM/YYYY-MM-DD.mp3 推算）
+      let rawAudioUrl = data.audio_url || (data.audio && data.audio.path ? `./${data.audio.path}` : '');
+      if (!rawAudioUrl && typeof data.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(data.date)) {
+        const [y, m] = data.date.split('-');
+        rawAudioUrl = `./archive/${y}/${m}/${data.date}.mp3`;
+      }
+      audioEl.pause();
       if (rawAudioUrl) {
         const sep = rawAudioUrl.includes('?') ? '&' : '?';
         audioEl.src = `${rawAudioUrl}${sep}t=${Date.now()}`;
+      } else {
+        audioEl.removeAttribute('src');
+        audioEl.load();
       }
       setupAudioEvents();
     }
@@ -776,7 +913,10 @@
       const timeEl = document.getElementById('audio-time');
       const playIcon = document.getElementById('play-icon');
 
+      audioEl.playbackRate = speeds[currentSpeedIdx];
+
       audioEl.onloadedmetadata = () => {
+        audioEl.playbackRate = speeds[currentSpeedIdx];
         timeEl.textContent = `00:00 / ${formatSeconds(audioEl.duration)}`;
       };
 
@@ -788,6 +928,7 @@
       };
 
       audioEl.onplay = () => {
+        audioEl.playbackRate = speeds[currentSpeedIdx];
         playIcon.innerHTML = '<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>';
       };
 
@@ -811,6 +952,7 @@
         return;
       }
       if (audioEl.paused) {
+        audioEl.playbackRate = speeds[currentSpeedIdx];
         audioEl.play().catch(err => alert(`無法播放語音：${err.message}`));
       } else {
         audioEl.pause();
@@ -821,7 +963,7 @@
       currentSpeedIdx = (currentSpeedIdx + 1) % speeds.length;
       const rate = speeds[currentSpeedIdx];
       audioEl.playbackRate = rate;
-      document.getElementById('speed-btn').textContent = `${rate.toFixed(rate === 1 || rate === 1.5 ? 1 : 2)}x`;
+      document.getElementById('speed-btn').textContent = formatSpeedLabel(rate);
     }
 
     function toggleDetails() {
@@ -831,12 +973,113 @@
       arrow.textContent = isOpen ? '▲' : '▼';
     }
 
-    function openHistoryModal() {
+    async function openHistoryModal() {
       document.getElementById('history-modal').classList.add('open');
+      await loadAndRenderHistory();
     }
 
     function closeHistoryModal() {
       document.getElementById('history-modal').classList.remove('open');
+    }
+
+    async function loadAndRenderHistory() {
+      const chartSlot = document.getElementById('history-chart-slot');
+      const dateSlot = document.getElementById('history-date-slot');
+      try {
+        if (!cachedManifest) {
+          const res = await fetch(`./manifest.json?v=${Date.now()}`);
+          if (!res.ok) throw new Error(`HTTP ${res.status} 無法讀取歷史清單`);
+          cachedManifest = await res.json();
+        }
+        const items = Array.isArray(cachedManifest && cachedManifest.items) ? cachedManifest.items : [];
+        if (items.length === 0) {
+          chartSlot.textContent = '暫時未有歷史天氣紀錄';
+          dateSlot.innerHTML = '<div style="color:#94a3b8;">暫無紀錄</div>';
+          return;
+        }
+        chartSlot.innerHTML = buildHistoryChartSvg(items.slice(0, 14).reverse());
+        dateSlot.innerHTML = items.map(item => {
+          const d = escapeHtml(item.date || '');
+          const wd = escapeHtml(item.weekday || '');
+          const hl = escapeHtml(item.headline || '天氣簡報');
+          const tMin = escapeHtml(item.temp_min ?? '--');
+          const tMax = escapeHtml(item.temp_max ?? '--');
+          const activeClass = item.date === currentViewDate ? 'active' : '';
+          return `
+            <button class="history-row ${activeClass}" onclick="selectArchiveDate('${d}')">
+              <div class="history-row-main">
+                <div class="history-row-date">${d} ${wd}</div>
+                <div class="history-row-headline">${hl}</div>
+              </div>
+              <div class="history-row-temp">${tMin}°~${tMax}°C</div>
+            </button>
+          `;
+        }).join('');
+      } catch (err) {
+        chartSlot.textContent = `載入失敗：${err.message}`;
+        dateSlot.innerHTML = '';
+      }
+    }
+
+    function buildHistoryChartSvg(chronologicalItems) {
+      const valid = chronologicalItems.filter(it => typeof it.temp_max === 'number' && typeof it.temp_min === 'number');
+      if (valid.length < 2) {
+        return '<div style="color:#94a3b8;">需要至少兩日數據先可以顯示走勢圖</div>';
+      }
+      const w = 360;
+      const h = 128;
+      const padX = 24;
+      const padTop = 18;
+      const padBottom = 24;
+      const temps = valid.flatMap(it => [it.temp_min, it.temp_max]);
+      const minT = Math.min(...temps) - 1;
+      const maxT = Math.max(...temps) + 1;
+      const spanT = Math.max(1, maxT - minT);
+
+      const getX = idx => padX + (idx / (valid.length - 1)) * (w - padX * 2);
+      const getY = val => padTop + (1 - (val - minT) / spanT) * (h - padTop - padBottom);
+
+      const maxPts = valid.map((it, i) => `${getX(i).toFixed(1)},${getY(it.temp_max).toFixed(1)}`).join(' ');
+      const minPts = valid.map((it, i) => `${getX(i).toFixed(1)},${getY(it.temp_min).toFixed(1)}`).join(' ');
+
+      const dotsAndLabels = valid.map((it, i) => {
+        const x = getX(i);
+        const yMax = getY(it.temp_max);
+        const yMin = getY(it.temp_min);
+        const dateParts = String(it.date || '').split('-');
+        const shortDate = dateParts.length === 3 ? `${Number(dateParts[1])}/${Number(dateParts[2])}` : '';
+        const showLabel = valid.length <= 7 || i === 0 || i === valid.length - 1 || i % Math.ceil(valid.length / 5) === 0;
+        return `
+          <circle cx="${x.toFixed(1)}" cy="${yMax.toFixed(1)}" r="3.2" fill="#fb923c"/>
+          <circle cx="${x.toFixed(1)}" cy="${yMin.toFixed(1)}" r="3.2" fill="#38bdf8"/>
+          ${showLabel ? `<text x="${x.toFixed(1)}" y="${(yMax - 6).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="#fed7aa">${escapeHtml(it.temp_max)}°</text>` : ''}
+          ${showLabel ? `<text x="${x.toFixed(1)}" y="${(yMin + 13).toFixed(1)}" text-anchor="middle" font-size="9.5" fill="#bae6fd">${escapeHtml(it.temp_min)}°</text>` : ''}
+          ${showLabel ? `<text x="${x.toFixed(1)}" y="${h - 4}" text-anchor="middle" font-size="9.5" fill="#94a3b8">${escapeHtml(shortDate)}</text>` : ''}
+        `;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;">
+          <polyline fill="none" stroke="#fb923c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${maxPts}"/>
+          <polyline fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${minPts}"/>
+          ${dotsAndLabels}
+        </svg>
+      `;
+    }
+
+    async function selectArchiveDate(dateStr) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return;
+      const [y, m] = dateStr.split('-');
+      const archivePath = `./archive/${y}/${m}/${dateStr}.json?v=${Date.now()}`;
+      try {
+        const res = await fetch(archivePath);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const dayData = await res.json();
+        closeHistoryModal();
+        renderWeatherView(dayData, { isArchive: true });
+      } catch (err) {
+        alert(`無法讀取 ${dateStr} 存檔：${err.message}`);
+      }
     }
 
     // 輔助函式
@@ -962,6 +1205,11 @@
         storm: `<svg width="64" height="64" viewBox="0 0 64 64" fill="none">
           <path d="M16 38h30a11 11 0 0 0 1-21.95A15 15 0 0 0 18.5 13 12.5 12.5 0 0 0 16 38z" fill="#E2E8F0" fill-opacity="0.9"/>
           <polygon points="33,36 25,48 31,48 28,59 40,45 34,45" fill="#FDE047"/>
+        </svg>`,
+        warning: `<svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+          <path d="M32 10L56 52H8L32 10z" fill="#FDE047" stroke="#FEF08A" stroke-width="3" stroke-linejoin="round"/>
+          <line x1="32" y1="25" x2="32" y2="39" stroke="#7F1D1D" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="32" cy="45.5" r="2.5" fill="#7F1D1D"/>
         </svg>`
       };
       return svgs[type] || svgs.partly_cloudy;
