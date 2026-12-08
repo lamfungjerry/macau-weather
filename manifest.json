@@ -1,6 +1,20 @@
 {
-  "updated_at": "2026-12-08 06:35",
+  "updated_at": "2026-12-09 06:15",
   "items": [
+    {
+      "date": "2026-12-09",
+      "weekday": "星期三",
+      "updated_at": "06:15",
+      "headline": "黃雨雷暴警告生效 早至午後有雨晚間轉凍",
+      "temp_max": 25,
+      "temp_min": 19,
+      "rain_prob": 95,
+      "icon": "thunderstorm",
+      "warning": "黃色暴雨警告信號、雷暴警告信號",
+      "json_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-09.json",
+      "audio_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-09.mp3",
+      "audio_bytes": 551808
+    },
     {
       "date": "2026-12-08",
       "weekday": "星期二",
