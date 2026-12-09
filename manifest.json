@@ -1,6 +1,20 @@
 {
-  "updated_at": "2026-12-09 06:15",
+  "updated_at": "2026-12-10 06:12",
   "items": [
+    {
+      "date": "2026-12-10",
+      "weekday": "星期四",
+      "updated_at": "06:12",
+      "headline": "氣溫大跌至15至19度 晚間雨勢轉頻密",
+      "temp_max": 19,
+      "temp_min": 15,
+      "rain_prob": 80,
+      "icon": "rain",
+      "warning": null,
+      "json_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-10.json",
+      "audio_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-10.mp3",
+      "audio_bytes": 554688
+    },
     {
       "date": "2026-12-09",
       "weekday": "星期三",

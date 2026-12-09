@@ -9,13 +9,13 @@
     <itunes:category text="News"/>
     <itunes:explicit>false</itunes:explicit>
     <item>
-      <title>2026-12-09（星期三）澳門天氣簡報：黃雨雷暴警告生效 早至午後有雨晚間轉凍</title>
+      <title>2026-12-10（星期四）澳門天氣簡報：氣溫大跌至15至19度 晚間雨勢轉頻密</title>
       <link>https://lamfungjerry.github.io/macau-weather/</link>
-      <description>黃雨雷暴警告生效 早至午後有雨晚間轉凍（氣溫 19–25°C，降雨機率 95%）</description>
-      <pubDate>Wed, 09 Dec 2026 06:15:00 +0800</pubDate>
-      <guid isPermaLink="false">macau-weather-2026-12-09</guid>
-      <enclosure url="https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-09.mp3" length="551808" type="audio/mpeg"/>
-      <itunes:duration>00:00:34</itunes:duration>
+      <description>氣溫大跌至15至19度 晚間雨勢轉頻密（氣溫 15–19°C，降雨機率 80%）</description>
+      <pubDate>Thu, 10 Dec 2026 06:12:00 +0800</pubDate>
+      <guid isPermaLink="false">macau-weather-2026-12-10</guid>
+      <enclosure url="https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-10.mp3" length="554688" type="audio/mpeg"/>
+      <itunes:duration>00:00:35</itunes:duration>
     </item>
   </channel>
 </rss>
