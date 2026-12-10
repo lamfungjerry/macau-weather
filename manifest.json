@@ -1,6 +1,20 @@
 {
-  "updated_at": "2026-12-10 06:12",
+  "updated_at": "2026-12-11 06:25",
   "items": [
+    {
+      "date": "2026-12-11",
+      "weekday": "星期五",
+      "updated_at": "06:25",
+      "headline": "濕冷有驟雨至晚間 最低14度雨勢有時頗大",
+      "temp_max": 18,
+      "temp_min": 14,
+      "rain_prob": 90,
+      "icon": "rain",
+      "warning": null,
+      "json_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-11.json",
+      "audio_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-11.mp3",
+      "audio_bytes": 509760
+    },
     {
       "date": "2026-12-10",
       "weekday": "星期四",
