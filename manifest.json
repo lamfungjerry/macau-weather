@@ -1,6 +1,20 @@
 {
-  "updated_at": "2026-12-11 06:25",
+  "updated_at": "2026-12-12 06:12",
   "items": [
+    {
+      "date": "2026-12-12",
+      "weekday": "星期六",
+      "updated_at": "06:12",
+      "headline": "日間回暖至21度 晚上7時起轉有雨且漸頻密",
+      "temp_max": 21,
+      "temp_min": 16,
+      "rain_prob": 75,
+      "icon": "rain",
+      "warning": null,
+      "json_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-12.json",
+      "audio_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-12.mp3",
+      "audio_bytes": 545472
+    },
     {
       "date": "2026-12-11",
       "weekday": "星期五",
