@@ -1,6 +1,20 @@
 {
-  "updated_at": "2026-12-14 06:12",
+  "updated_at": "2026-12-15 07:45",
   "items": [
+    {
+      "date": "2026-12-15",
+      "weekday": "星期二",
+      "updated_at": "07:45",
+      "headline": "今早清涼約16°C，日間天晴15至21°C無雨",
+      "temp_max": 21,
+      "temp_min": 15,
+      "rain_prob": 0,
+      "icon": "partly_cloudy",
+      "warning": null,
+      "json_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-15.json",
+      "audio_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-15.mp3",
+      "audio_bytes": 553536
+    },
     {
       "date": "2026-12-14",
       "weekday": "星期一",
