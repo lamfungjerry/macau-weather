@@ -1,6 +1,20 @@
 {
-  "updated_at": "2026-12-17 06:12",
+  "updated_at": "2026-12-18 06:12",
   "items": [
+    {
+      "date": "2026-12-18",
+      "weekday": "星期五",
+      "updated_at": "06:12",
+      "headline": "今早濕冷約15至16°C，日間最高19°C間中有雨",
+      "temp_max": 19,
+      "temp_min": 15,
+      "rain_prob": 60,
+      "icon": "rain",
+      "warning": null,
+      "json_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-18.json",
+      "audio_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-18.mp3",
+      "audio_bytes": 523584
+    },
     {
       "date": "2026-12-17",
       "weekday": "星期四",
