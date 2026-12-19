@@ -1,6 +1,20 @@
 {
-  "updated_at": "2026-12-19 06:35",
+  "updated_at": "2026-12-20 06:35",
   "items": [
+    {
+      "date": "2026-12-20",
+      "weekday": "星期日",
+      "updated_at": "06:35",
+      "headline": "黑球及黃色低溫生效，今早跌至8至9°C後轉晴",
+      "temp_max": 13,
+      "temp_min": 8,
+      "rain_prob": 20,
+      "icon": "windy",
+      "warning": "強烈季候風信號、黃色低溫提示",
+      "json_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-20.json",
+      "audio_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-20.mp3",
+      "audio_bytes": 527040
+    },
     {
       "date": "2026-12-19",
       "weekday": "星期六",
