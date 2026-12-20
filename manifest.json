@@ -1,6 +1,20 @@
 {
-  "updated_at": "2026-12-20 06:35",
+  "updated_at": "2026-12-21 06:12",
   "items": [
+    {
+      "date": "2026-12-21",
+      "weekday": "星期一",
+      "updated_at": "06:12",
+      "headline": "橙色低溫生效今早嚴寒約8°C，轉晴無雨UV高",
+      "temp_max": 13,
+      "temp_min": 7,
+      "rain_prob": 0,
+      "icon": "sunny",
+      "warning": "橙色低溫提示",
+      "json_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-21.json",
+      "audio_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-21.mp3",
+      "audio_bytes": 502272
+    },
     {
       "date": "2026-12-20",
       "weekday": "星期日",

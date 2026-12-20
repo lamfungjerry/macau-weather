@@ -9,13 +9,13 @@
     <itunes:category text="News"/>
     <itunes:explicit>false</itunes:explicit>
     <item>
-      <title>2026-12-20（星期日）澳門天氣簡報：黑球及黃色低溫生效，今早跌至8至9°C後轉晴</title>
+      <title>2026-12-21（星期一）澳門天氣簡報：橙色低溫生效今早嚴寒約8°C，轉晴無雨UV高</title>
       <link>https://lamfungjerry.github.io/macau-weather/</link>
-      <description>黑球及黃色低溫生效，今早跌至8至9°C後轉晴（氣溫 8–13°C，降雨機率 20%）</description>
-      <pubDate>Sun, 20 Dec 2026 06:35:00 +0800</pubDate>
-      <guid isPermaLink="false">macau-weather-2026-12-20</guid>
-      <enclosure url="https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-20.mp3" length="527040" type="audio/mpeg"/>
-      <itunes:duration>00:00:33</itunes:duration>
+      <description>橙色低溫生效今早嚴寒約8°C，轉晴無雨UV高（氣溫 7–13°C，降雨機率 0%）</description>
+      <pubDate>Mon, 21 Dec 2026 06:12:00 +0800</pubDate>
+      <guid isPermaLink="false">macau-weather-2026-12-21</guid>
+      <enclosure url="https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-21.mp3" length="502272" type="audio/mpeg"/>
+      <itunes:duration>00:00:31</itunes:duration>
     </item>
   </channel>
 </rss>
