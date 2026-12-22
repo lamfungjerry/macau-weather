@@ -1,6 +1,20 @@
 {
-  "updated_at": "2026-12-22 06:25",
+  "updated_at": "2026-12-23 06:12",
   "items": [
+    {
+      "date": "2026-12-23",
+      "weekday": "星期三",
+      "updated_at": "06:12",
+      "headline": "回暖至14至21°C無雨，今晚內港輕微水浸",
+      "temp_max": 21,
+      "temp_min": 14,
+      "rain_prob": 0,
+      "icon": "partly_cloudy",
+      "warning": null,
+      "json_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-23.json",
+      "audio_url": "https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-23.mp3",
+      "audio_bytes": 525312
+    },
     {
       "date": "2026-12-22",
       "weekday": "星期二",
