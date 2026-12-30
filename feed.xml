@@ -9,13 +9,13 @@
     <itunes:category text="News"/>
     <itunes:explicit>false</itunes:explicit>
     <item>
-      <title>2026-12-30（星期三）澳門天氣簡報：低溫已除回暖至15至21°C，轉潮濕無雨</title>
+      <title>2026-12-31（星期四）澳門天氣簡報：除夕和暖潮濕有微雨霧，留意空氣質素不良</title>
       <link>https://lamfungjerry.github.io/macau-weather/</link>
-      <description>低溫已除回暖至15至21°C，轉潮濕無雨（氣溫 15–21°C，降雨機率 0%）</description>
-      <pubDate>Wed, 30 Dec 2026 06:12:00 +0800</pubDate>
-      <guid isPermaLink="false">macau-weather-2026-12-30</guid>
-      <enclosure url="https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-30.mp3" length="521856" type="audio/mpeg"/>
-      <itunes:duration>00:00:33</itunes:duration>
+      <description>除夕和暖潮濕有微雨霧，留意空氣質素不良（氣溫 18–22°C，降雨機率 40%）</description>
+      <pubDate>Thu, 31 Dec 2026 06:12:00 +0800</pubDate>
+      <guid isPermaLink="false">macau-weather-2026-12-31</guid>
+      <enclosure url="https://lamfungjerry.github.io/macau-weather/archive/2026/12/2026-12-31.mp3" length="537984" type="audio/mpeg"/>
+      <itunes:duration>00:00:34</itunes:duration>
     </item>
   </channel>
 </rss>
