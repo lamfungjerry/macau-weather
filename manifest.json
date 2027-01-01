@@ -1,6 +1,20 @@
 {
-  "updated_at": "2027-01-01 06:35",
+  "updated_at": "2027-01-02 06:12",
   "items": [
+    {
+      "date": "2027-01-02",
+      "weekday": "星期六",
+      "updated_at": "06:12",
+      "headline": "黃色低溫及火災提示生效，再跌約2°C寒冷",
+      "temp_max": 16,
+      "temp_min": 12,
+      "rain_prob": 0,
+      "icon": "cloudy",
+      "warning": "黃色低溫提示",
+      "json_url": "https://lamfungjerry.github.io/macau-weather/archive/2027/01/2027-01-02.json",
+      "audio_url": "https://lamfungjerry.github.io/macau-weather/archive/2027/01/2027-01-02.mp3",
+      "audio_bytes": 502848
+    },
     {
       "date": "2027-01-01",
       "weekday": "星期五",

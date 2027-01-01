@@ -9,13 +9,13 @@
     <itunes:category text="News"/>
     <itunes:explicit>false</itunes:explicit>
     <item>
-      <title>2027-01-01（星期五）澳門天氣簡報：元旦冷鋒降溫逾4°C，轉乾大風留意空氣</title>
+      <title>2027-01-02（星期六）澳門天氣簡報：黃色低溫及火災提示生效，再跌約2°C寒冷</title>
       <link>https://lamfungjerry.github.io/macau-weather/</link>
-      <description>元旦冷鋒降溫逾4°C，轉乾大風留意空氣（氣溫 14–19°C，降雨機率 20%）</description>
-      <pubDate>Fri, 01 Jan 2027 06:35:00 +0800</pubDate>
-      <guid isPermaLink="false">macau-weather-2027-01-01</guid>
-      <enclosure url="https://lamfungjerry.github.io/macau-weather/archive/2027/01/2027-01-01.mp3" length="525888" type="audio/mpeg"/>
-      <itunes:duration>00:00:33</itunes:duration>
+      <description>黃色低溫及火災提示生效，再跌約2°C寒冷（氣溫 12–16°C，降雨機率 0%）</description>
+      <pubDate>Sat, 02 Jan 2027 06:12:00 +0800</pubDate>
+      <guid isPermaLink="false">macau-weather-2027-01-02</guid>
+      <enclosure url="https://lamfungjerry.github.io/macau-weather/archive/2027/01/2027-01-02.mp3" length="502848" type="audio/mpeg"/>
+      <itunes:duration>00:00:31</itunes:duration>
     </item>
   </channel>
 </rss>
